@@ -17,7 +17,7 @@
 * [***Fake-useragent***](https://fake-useragent.readthedocs.io/en/latest/) - для генерации случайного ```UserAgent```
 
 
-Все данные записываются в файл формата ```csv```  [```vacancy.png```](https://github.com/yakhovets-o/job-search-parser/blob/main/vacancy.png)
+Все данные записываются в файл формата ```csv```  [```vacancy.png```](https://github.com/yakhovets-o/job-search-parser/blob/main/assets/vacancy.png)
 
 
 ---
@@ -25,7 +25,7 @@
 * [***Pandas***](https://pandas.pydata.org/pandas-docs/stable/index.html) - для анализа ```csv``` файла
 * [***Matplotlib***](https://matplotlib.org/stable/index.html) - для визуализации
 
-График сохраняется в файл [```skills_diagram.png```](https://github.com/yakhovets-o/job-search-parser/blob/main/skills_diagram.png)
+График сохраняется в файл [```skills_diagram.png```](https://github.com/yakhovets-o/job-search-parser/blob/main/assets/skills_diagram.png)
 
 ---
 :palm_tree: Модуль ```model``` содержит в себе ```dataclass```
