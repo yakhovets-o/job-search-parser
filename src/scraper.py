@@ -1,6 +1,6 @@
 import csv
 import time
-import requests
+from curl_cffi import requests
 
 from fake_useragent import UserAgent
 from bs4 import BeautifulSoup
