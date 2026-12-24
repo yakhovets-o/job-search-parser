@@ -2,7 +2,6 @@ import csv
 import time
 from curl_cffi import requests
 
-from fake_useragent import UserAgent
 from bs4 import BeautifulSoup
 
 from typing import Generator
@@ -18,12 +17,9 @@ def get_url(search_word: str) -> str:
 
 
 URL = get_url(search_word=input('Введите Название профессии: ').capitalize())
-ua = UserAgent().random
-HEADERS = {'User-Agent': ua}
 
-
-def get_count_page(url: str, headers: dict) -> int | None:
-    request = requests.get(url=url, headers=headers)
+def get_count_page(url: str) -> int | None:
+    request = requests.get(url=url, impersonate="chrome")
     if request.status_code != 200:
         return
     soup = BeautifulSoup(request.text, 'lxml')
@@ -33,7 +29,7 @@ def get_count_page(url: str, headers: dict) -> int | None:
 
 
 def get_link(url: str, headers: dict) -> Generator[str, None, None] | None:
-    count_page = get_count_page(url=URL, headers=HEADERS)
+    count_page = get_count_page(url=URL)
 
     for page in range(count_page):
         request = requests.get(url=url, headers=headers, params={'page': page})
